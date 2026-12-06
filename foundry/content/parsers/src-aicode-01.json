@@ -1,0 +1,27 @@
+{
+  "source_id": "src-aicode-01",
+  "format": "syslog+json",
+  "record": {"multiline": false},
+  "rules": [
+    {"name": "header", "type": "regex",
+     "pattern": "^(?P<ts>\\S+) (?P<host>\\S+) codeassist\\[(?P<pid>\\d+)\\]: (?P<payload>\\{.*\\})$"},
+    {"name": "payload", "type": "json", "from": "payload",
+     "paths": {"actor.email": "$.actor.email", "tool.name": "$.tool.name", "tool.cwd": "$.tool.cwd",
+               "command": "$.command", "policy.decision": "$.policy.decision"}}
+  ],
+  "types": {"ts": "timestamp:rfc3339", "pid": "int", "actor.email": "email"},
+  "cim_map": [
+    {"raw": "ts", "cim": "@timestamp", "confidence": 0.96},
+    {"raw": "host", "cim": "host.name", "confidence": 0.90},
+    {"raw": "pid", "cim": "process.pid", "confidence": 0.91},
+    {"raw": "actor.email", "cim": "user.email", "confidence": 0.97},
+    {"raw": "tool.name", "cim": "tool.name", "confidence": 0.93},
+    {"raw": "tool.cwd", "cim": "process.working_directory", "confidence": 0.81},
+    {"raw": "command", "cim": "process.command_line", "confidence": 0.88},
+    {"raw": "policy.decision", "cim": "event.outcome", "confidence": 0.86}
+  ],
+  "assertions": [
+    {"field": "policy.decision", "enum": ["allow", "deny", "ask"]},
+    {"field": "pid", "range": [1, 4194304]}
+  ]
+}

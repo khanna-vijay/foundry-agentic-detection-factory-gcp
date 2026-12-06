@@ -1,0 +1,13 @@
+title: Internal host allowed out to a common implant port
+id: D-fw-03-t1071
+description: An internal host opened an allowed outbound connection to port 4444, a default listener port for common command-and-control implants.
+logsource: {product: src-fw-03}
+detection:
+  sel_port:
+    destination.port: 4444
+    event.outcome: allow
+  sel_internal:
+    source.ip|startswith: '192.0.2.'
+  condition: all of sel_*
+level: high
+tags: [attack.t1071]

@@ -1,0 +1,80 @@
+{
+  "source_id": "src-vpn-02",
+  "format": "syslog",
+  "record": {
+    "multiline": false
+  },
+  "rules": [
+    {
+      "name": "line",
+      "type": "grok",
+      "pattern": "^<%{INT:pri}>%{TIMESTAMP_ISO8601:ts} %{HOSTNAME:host} vpnd\\[%{INT:pid}\\]: user %{USER:user} %{WORD:event} from %{IP:client_ip} status=%{WORD:status}$"
+    }
+  ],
+  "types": {
+    "pri": "int",
+    "ts": "timestamp:rfc3339",
+    "pid": "int",
+    "client_ip": "ip"
+  },
+  "cim_map": [
+    {
+      "raw": "ts",
+      "cim": "@timestamp",
+      "confidence": 0.97
+    },
+    {
+      "raw": "host",
+      "cim": "host.name",
+      "confidence": 0.92
+    },
+    {
+      "raw": "pid",
+      "cim": "process.pid",
+      "confidence": 0.9
+    },
+    {
+      "raw": "user",
+      "cim": "user.name",
+      "confidence": 0.94
+    },
+    {
+      "raw": "event",
+      "cim": "event.action",
+      "confidence": 0.89
+    },
+    {
+      "raw": "client_ip",
+      "cim": "source.ip",
+      "confidence": 0.95
+    },
+    {
+      "raw": "status",
+      "cim": "event.outcome",
+      "confidence": 0.86
+    }
+  ],
+  "assertions": [
+    {
+      "field": "event",
+      "enum": [
+        "connected",
+        "disconnected"
+      ]
+    },
+    {
+      "field": "status",
+      "enum": [
+        "ok",
+        "fail"
+      ]
+    },
+    {
+      "field": "pid",
+      "range": [
+        1,
+        4194304
+      ]
+    }
+  ]
+}

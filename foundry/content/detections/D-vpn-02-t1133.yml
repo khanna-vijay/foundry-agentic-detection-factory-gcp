@@ -1,0 +1,14 @@
+title: Service account VPN session from outside the corporate range
+id: D-vpn-02-t1133
+description: A service account connected to the VPN from an address outside the internal range, although service accounts are expected to connect only from internal hosts.
+logsource: {product: src-vpn-02}
+detection:
+  sel:
+    user.name|startswith: 'svc-'
+    event.action: connected
+    event.outcome: ok
+  internal:
+    source.ip|startswith: '192.0.2.'
+  condition: sel and not internal
+level: high
+tags: [attack.t1133]

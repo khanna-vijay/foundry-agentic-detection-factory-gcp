@@ -1,0 +1,26 @@
+{
+  "source_id": "src-idp-01",
+  "format": "json",
+  "record": {"multiline": false},
+  "rules": [
+    {"name": "event", "type": "json", "required": ["time", "actor.name", "result"],
+     "paths": {"time": "$.time", "actor.name": "$.actor.name", "actor.email": "$.actor.email",
+               "client.ip": "$.client.ip", "event": "$.event", "result": "$.result",
+               "mfa": "$.mfa", "app.name": "$.app.name"}}
+  ],
+  "types": {"time": "timestamp:rfc3339", "actor.email": "email", "client.ip": "ip", "mfa": "bool"},
+  "cim_map": [
+    {"raw": "time", "cim": "@timestamp", "confidence": 0.98},
+    {"raw": "actor.name", "cim": "user.name", "confidence": 0.95},
+    {"raw": "actor.email", "cim": "user.email", "confidence": 0.97},
+    {"raw": "client.ip", "cim": "source.ip", "confidence": 0.93},
+    {"raw": "event", "cim": "event.action", "confidence": 0.90},
+    {"raw": "result", "cim": "event.outcome", "confidence": 0.92},
+    {"raw": "mfa", "cim": "auth.mfa", "confidence": 0.88},
+    {"raw": "app.name", "cim": "service.name", "confidence": 0.76}
+  ],
+  "assertions": [
+    {"field": "result", "enum": ["success", "failure"]},
+    {"field": "event", "enum": ["login", "logout", "token_refresh"]}
+  ]
+}

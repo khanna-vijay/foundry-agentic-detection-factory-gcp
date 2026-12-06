@@ -1,0 +1,13 @@
+title: External RDP attempts denied by the firewall
+id: D-fw-03-t1110
+description: Remote desktop connections from outside the network were denied, a typical sign of password spraying or brute force against exposed RDP.
+logsource: {product: src-fw-03}
+detection:
+  sel:
+    destination.port: 3389
+    event.outcome: deny
+  internal:
+    source.ip|startswith: '192.0.2.'
+  condition: sel and not internal
+level: medium
+tags: [attack.t1110]

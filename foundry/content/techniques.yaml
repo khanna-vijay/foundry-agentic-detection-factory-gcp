@@ -1,0 +1,15 @@
+# Technique catalogue slice and per-source candidates used by the detection planner.
+techniques:
+  T1046: {framework: ATTACK, name: Network Service Discovery, tactic: discovery}
+  T1071: {framework: ATTACK, name: Application Layer Protocol, tactic: command-and-control}
+  T1110: {framework: ATTACK, name: Brute Force, tactic: credential-access}
+  T1133: {framework: ATTACK, name: External Remote Services, tactic: initial-access}
+  T1078: {framework: ATTACK, name: Valid Accounts, tactic: defense-evasion}
+  ASI02: {framework: OWASP-ASI, name: Tool Misuse and Exploitation, tactic: agentic}
+  ASI03: {framework: OWASP-ASI, name: Identity and Privilege Abuse, tactic: agentic}
+candidates:
+  src-idp-01: [T1110, T1078]
+  src-fw-03: [T1046, T1071, T1110]
+  src-vpn-02: [T1133]
+  src-badge-01: []
+  src-aicode-01: [ASI02, ASI03]

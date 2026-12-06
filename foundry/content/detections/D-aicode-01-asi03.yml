@@ -1,0 +1,11 @@
+title: Coding assistant denied a secrets read
+id: D-aicode-01-asi03
+description: Policy denied the assistant's attempt to read a secret, which suggests the agent is reaching for credentials beyond its task.
+logsource: {product: src-aicode-01}
+detection:
+  sel:
+    tool.name: secrets.read
+    event.outcome: deny
+  condition: sel
+level: medium
+tags: [owasp.asi03]

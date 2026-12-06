@@ -1,0 +1,114 @@
+{
+  "source_id": "src-fw-03",
+  "format": "kv",
+  "record": {
+    "multiline": false
+  },
+  "rules": [
+    {
+      "name": "pairs",
+      "type": "kv",
+      "pair_sep": " ",
+      "kv_sep": "=",
+      "keys": {
+        "ts": "ts",
+        "fw": "fw",
+        "src_ip": "src_ip",
+        "dst_ip": "dst_ip",
+        "dst_port": "dst_port",
+        "proto": "proto",
+        "action": "action",
+        "bytes": "bytes",
+        "msg": "msg",
+        "source.address": "source.address"
+      },
+      "required": [
+        "ts",
+        "dst_ip",
+        "dst_port",
+        "action"
+      ]
+    }
+  ],
+  "types": {
+    "ts": "timestamp:rfc3339",
+    "src_ip": "ip",
+    "dst_ip": "ip",
+    "dst_port": "int",
+    "bytes": "int",
+    "source.address": "ip"
+  },
+  "cim_map": [
+    {
+      "raw": "ts",
+      "cim": "@timestamp",
+      "confidence": 0.97
+    },
+    {
+      "raw": "fw",
+      "cim": "host.name",
+      "confidence": 0.84
+    },
+    {
+      "raw": "src_ip",
+      "cim": "source.ip",
+      "confidence": 0.98,
+      "coalesce": true
+    },
+    {
+      "raw": "source.address",
+      "cim": "source.ip",
+      "confidence": 0.94,
+      "coalesce": true
+    },
+    {
+      "raw": "dst_ip",
+      "cim": "destination.ip",
+      "confidence": 0.98
+    },
+    {
+      "raw": "dst_port",
+      "cim": "destination.port",
+      "confidence": 0.97
+    },
+    {
+      "raw": "proto",
+      "cim": "network.transport",
+      "confidence": 0.93
+    },
+    {
+      "raw": "action",
+      "cim": "event.outcome",
+      "confidence": 0.91
+    },
+    {
+      "raw": "bytes",
+      "cim": "network.bytes",
+      "confidence": 0.9
+    }
+  ],
+  "assertions": [
+    {
+      "field": "action",
+      "enum": [
+        "allow",
+        "deny"
+      ]
+    },
+    {
+      "field": "proto",
+      "enum": [
+        "tcp",
+        "udp"
+      ]
+    },
+    {
+      "field": "dst_port",
+      "range": [
+        0,
+        65535
+      ]
+    }
+  ],
+  "version_note": "v2: vendor renamed src_ip to source.address on part of the fleet; both coalesce into source.ip"
+}

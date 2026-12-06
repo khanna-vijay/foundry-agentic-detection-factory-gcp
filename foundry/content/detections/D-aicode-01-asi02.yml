@@ -1,0 +1,11 @@
+title: Coding assistant shell tool downloads remote content
+id: D-aicode-01-asi02
+description: The assistant's shell tool ran curl or wget, which can fetch and execute remote payloads on the developer workstation.
+logsource: {product: src-aicode-01}
+detection:
+  sel:
+    tool.name: shell
+    process.command_line|contains: ['curl ', 'wget ']
+  condition: sel
+level: high
+tags: [owasp.asi02]

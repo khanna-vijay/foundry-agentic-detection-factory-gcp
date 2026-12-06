@@ -1,0 +1,13 @@
+title: Inbound telnet or SMB allowed from an external address
+id: D-fw-03-t1046
+description: The firewall allowed an external address to reach telnet or SMB on an internal host, which points to service discovery or an exposed management port.
+logsource: {product: src-fw-03}
+detection:
+  sel:
+    destination.port: [23, 445]
+    event.outcome: allow
+  external:
+    source.ip|startswith: ['203.0.113.', '198.51.100.']
+  condition: sel and external
+level: high
+tags: [attack.t1046]
