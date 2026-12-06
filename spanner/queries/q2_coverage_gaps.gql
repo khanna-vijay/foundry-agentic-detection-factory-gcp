@@ -1,0 +1,10 @@
+-- Q2: candidate techniques with no approved detection for @source. Mirrors ContentGraph.q2_coverage_gaps.
+GRAPH ContentGraph
+MATCH (t:Technique)
+WHERE t.technique_id IN UNNEST(@candidate_techniques)
+  AND NOT EXISTS {
+    MATCH (d:Detection)-[:DETECTS]->(t), (d)-[:APPLIES_TO]->(:LogSource {source_id: @source})
+    WHERE d.status = 'APPROVED'
+  }                                                  -- (verify subquery form)
+RETURN t.technique_id, t.framework, t.name
+ORDER BY t.framework, t.technique_id;

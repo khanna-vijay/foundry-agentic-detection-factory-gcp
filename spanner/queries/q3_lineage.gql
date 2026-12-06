@@ -1,0 +1,7 @@
+-- Q3: lineage of one detection as a JSON path. Mirrors ContentGraph.q3_lineage.
+GRAPH ContentGraph
+MATCH p = (d:Detection {detection_id: @detection})-[:USES_FIELD]->(:CimField)
+          <-[:MAPS_TO]-(:RawField)<-[:EXTRACTS]-(:Parser {status: 'ACTIVE'})
+          <-[:HAS_PARSER]-(s:LogSource),
+      (d)-[:APPLIES_TO]->(s)
+RETURN s.source_id, TO_JSON(p) AS lineage;

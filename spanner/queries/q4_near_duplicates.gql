@@ -1,0 +1,5 @@
+-- Q4: near-duplicate cluster around one detection (quantified path). Mirrors ContentGraph.q4_near_duplicates.
+GRAPH ContentGraph
+MATCH (a:Detection {detection_id: @detection})-[:NEAR_DUPLICATE]-{1,3}(b:Detection)
+WHERE b.detection_id <> @detection
+RETURN DISTINCT b.detection_id, b.title, b.status;

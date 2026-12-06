@@ -1,6 +1,6 @@
 # Foundry: An Agentic Parser & Detection Factory on Google Cloud
 
-![License](https://img.shields.io/badge/license-Apache%202.0-blue) ![Status](https://img.shields.io/badge/status-design%20v1.1-6f42c1) ![Cloud](https://img.shields.io/badge/Google%20Cloud-reference%20architecture-4285F4) ![Data](https://img.shields.io/badge/data-100%25%20synthetic-2ea44f)
+![License](https://img.shields.io/badge/license-Apache%202.0-blue) ![Status](https://img.shields.io/badge/status-design%20v1.1%20%2B%20reference%20code-6f42c1) ![Cloud](https://img.shields.io/badge/Google%20Cloud-reference%20architecture-4285F4) ![Data](https://img.shields.io/badge/data-100%25%20synthetic-2ea44f)
 
 > Gemini drafts, deterministic code decides: every parser and detection ships with held-out tests, a mutation score and lineage you can query.
 
@@ -48,6 +48,16 @@ A SIEM is only as good as its content: parsers, field mappings and detections. C
 4. **Lineage is a graph**, so field drift maps directly to impacted detections.
 5. **One identity per component (ten service accounts)**; the chat agent is read-only.
 
+## Quick start (offline, no Google Cloud project needed)
+
+```bash
+uv sync                     # or: pip install -e '.[dev]'
+make test                   # unit tests, no cloud access
+make demo                   # synthetic end-to-end run with deterministic fakes
+```
+
+See [`docs/code.md`](docs/code.md) for the module layout and how each module maps to the design.
+
 ## Documents
 
 | Document | Format |
@@ -81,14 +91,19 @@ foundry-agentic-detection-factory-gcp/
 │   ├── Foundry_Solution_Design.docx
 │   ├── Foundry_Solution_Design.pdf
 │   ├── verification-log.md
+│   ├── code.md                     # code guide: modules ↔ design sections
 │   └── diagrams/                   # F1–F8 + S1 as .drawio / .svg / .png
+├── foundry/
+├── spanner/
+├── tests/
+├── Makefile  pyproject.toml  .env.example
 ├── CHANGELOG.md  CITATION.cff  CONTRIBUTING.md  SECURITY.md  CODE_OF_CONDUCT.md
 └── LICENSE
 ```
 
 ## Status
 
-**Design complete (v1.1), independently reviewed. Implementation is not included in this repository.** The design contains everything needed to build it: schemas, signature queries, the component catalogue, IAM, a cost model, evaluation protocol and a week-by-week plan. Reference code may be added later. Watch the repository to get updates.
+**Design complete (v1.1), independently reviewed, plus an offline-tested reference implementation.** The code covers the deterministic core of the design: synthetic data generation, the scoring and gating logic, evaluation metrics, and the schema and query files for Google Cloud. Model calls sit behind interfaces with deterministic fakes, so the test suite runs without a Google Cloud project. The cloud adapters and deployment are **not yet exercised against a live project**; treat them as a starting point and validate them before relying on them.
 
 ## Sibling designs
 

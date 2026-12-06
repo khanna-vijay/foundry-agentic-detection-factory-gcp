@@ -1,0 +1,4 @@
+-- Q3 variant: how a source reaches a technique, regardless of edge direction.
+GRAPH ContentGraph
+MATCH p = ANY SHORTEST (s:LogSource {source_id: @source})-[e]-{1,6}(t:Technique {technique_id: @technique})
+RETURN TO_JSON(p) AS path;

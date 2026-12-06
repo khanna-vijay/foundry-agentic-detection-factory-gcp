@@ -1,0 +1,10 @@
+-- Q1: approved detections, scoped to @source, that depend on a CIM field fed by @raw_field
+-- through the active parser. Mirrors ContentGraph.q1_impact.
+GRAPH ContentGraph
+MATCH (s:LogSource {source_id: @source})-[:HAS_PARSER]->(p:Parser {status: 'ACTIVE'})
+      -[:EXTRACTS]->(rf:RawField {raw_name: @raw_field})-[:MAPS_TO]->(cf:CimField)
+      <-[:USES_FIELD]-(d:Detection {status: 'APPROVED'}),
+      (d)-[:APPLIES_TO]->(s),
+      (d)-[:DETECTS]->(t:Technique)
+RETURN d.detection_id, d.title, cf.cim_name, t.technique_id, t.framework
+ORDER BY t.technique_id, d.detection_id;

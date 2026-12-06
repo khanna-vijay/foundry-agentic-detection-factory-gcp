@@ -1,0 +1,9 @@
+-- Q6: raw fields on which the most approved detections depend. Mirrors ContentGraph.q6_chokepoints.
+GRAPH ContentGraph
+MATCH (s:LogSource)-[:HAS_PARSER]->(:Parser {status: 'ACTIVE'})-[:EXTRACTS]->(rf:RawField)
+      -[:MAPS_TO]->(:CimField)<-[:USES_FIELD]-(d:Detection {status: 'APPROVED'}),
+      (d)-[:APPLIES_TO]->(s)
+RETURN rf.raw_field_id, COUNT(DISTINCT d.detection_id) AS dependent_detections
+GROUP BY rf.raw_field_id                             -- (verify RETURN … GROUP BY form)
+ORDER BY dependent_detections DESC
+LIMIT 20;
