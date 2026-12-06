@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you reference this design, please cite it as below."
+title: "Foundry: An Agentic Parser & Detection Factory on Google Cloud"
+authors:
+  - family-names: Khanna
+    given-names: Vijay
+    affiliation: "Google Cloud"
+version: 1.1.0
+date-released: 2026-12-05
+license: Apache-2.0
+repository-code: "https://github.com/khanna-vijay/foundry-agentic-detection-factory-gcp"
+keywords: [google-cloud, detection-engineering, sigma, log-parsing, spanner-graph, gemini, agents, adk, mitre-attack, siem]
